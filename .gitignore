@@ -1,0 +1,8 @@
+# 原始資料含人員姓名、帳號、電腦名稱與 IP，一律不上傳
+logs/
+*.xlsm
+*.xlsx
+output/
+.Rhistory
+.RData
+.Rproj.user/

@@ -1,0 +1,1 @@
+{"theme": "base", "themeVariables": {"fontFamily": "WenQuanYi Zen Hei", "fontSize": "18px", "primaryColor": "#ffffff", "primaryBorderColor": "#000000", "lineColor": "#000000", "primaryTextColor": "#000000"}, "xyChart": {"width": 1100, "height": 560}, "flowchart": {"htmlLabels": true, "curve": "basis", "wrappingWidth": 400, "nodeSpacing": 30, "rankSpacing": 40}}

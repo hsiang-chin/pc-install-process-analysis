@@ -1,0 +1,32 @@
+%% 自動化安裝工具（Win11 標準安裝工具）運作流程
+%% 灰底 = 仍需人員操作；白底 = 工具自動執行；虛線 = 讀取設定或人員介入
+flowchart TB
+    subgraph BEGIN[ ]
+        direction LR
+        S([新機到貨]) --> U[USB 開機<br/>autounattend.xml<br/>無人值守安裝 Win11] --> ST[執行 Start.bat<br/>輸入電腦名稱等資料]
+    end
+    BEGIN --> RUN[Main.ps1 依 state.json<br/>執行下一個步驟]
+    CFG[(Steps.psd1 步驟清單<br/>Settings.psd1 各公司設定)] -.-> RUN
+    MAN[人工＋工具引導<br/>Office 序號、原廠軟體確認<br/>網域帳號密碼] -.-> RUN
+    RUN --> CK{成功？}
+    CK -- 否 --> RS[人員選擇<br/>R 重試／S 跳過並填原因]
+    RS -- R --> RUN
+    RS -- S --> SV
+    CK -- 是 --> SV[記錄結束時間與結果<br/>更新 state.json]
+    SV --> RB{需重開機？}
+    RB -- 是 --> AR[上傳進度日誌<br/>自動登入後接續]
+    AR --> RUN
+    RB -- 否 --> DN{全部完成？}
+    DN -- 否 --> RUN
+    DN -- 是 --> FIN
+    subgraph FIN[ ]
+        direction LR
+        UP[上傳完整日誌<br/>至網路磁碟] --> Q[交機檢核] --> Z([交付使用者])
+    end
+
+    classDef manual fill:#d9d9d9,stroke:#000,color:#000
+    classDef grp fill:#fff,stroke:#fff
+    classDef auto fill:#fff,stroke:#000,color:#000
+    class ST,MAN,RS,Q manual
+    class U,CFG,RUN,CK,SV,RB,AR,DN,UP,S,Z auto
+    class BEGIN,FIN grp

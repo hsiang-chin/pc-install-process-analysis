@@ -1,0 +1,47 @@
+%% 現行手動新機安裝作業流程（依 PC Windows 作業系統標準安裝步驟整理）
+%% 灰底 = 需要人員在電腦前操作；虛線箭頭 = 需重新開機等待
+flowchart TB
+    subgraph P1[一、前置作業]
+        direction LR
+        S([新機到貨]) --> A1[配發 IP、建置保養檔<br/>製作開機碟]
+    end
+    subgraph P2[二、安裝作業系統]
+        direction LR
+        B1[BIOS 設定 USB 開機] --> B2[選擇語言與磁碟<br/>OOBE 設定<br/>建立 admin 帳號]
+    end
+    subgraph P3[三、基礎環境設定]
+        direction LR
+        C1[設定電腦名稱<br/>安裝防毒] --> C2[設定 IP／DNS<br/>Proxy 與例外清單]
+        C2 --> C3[Windows Update<br/>反覆檢查至無更新]
+        C3 --> C4[加入網域<br/>設定 Administrators]
+    end
+    subgraph P4[四、ERP 作業環境]
+        direction LR
+        D1[DisableUAC<br/>安裝 JRE8] --> D2[匯入 IE Mode<br/>關閉 Java 自動更新]
+        D2 --> D3[設定 Edge 預設瀏覽器<br/>登入 ERP 測試]
+    end
+    subgraph P5[五、企業難字]
+        direction LR
+        E1[舊版注音設定<br/>執行 gaijisetup] --> E2[確認字碼冊與輸入]
+    end
+    subgraph P6[六、視需求安裝]
+        direction LR
+        F1[Office 與序號<br/>Outlook、Notes<br/>Chrome 等]
+    end
+    P1 --> P2
+    P2 -. 重新開機 .-> P3
+    P3 -. 重新開機 .-> P4
+    P4 --> P5 --> P6
+    P6 --> FIN
+    subgraph FIN[ ]
+        direction LR
+        Q{交機檢核<br/>七項全部 Pass?} -- 是 --> Z([交付使用者])
+        Q -- 否 --> RW[回頭補做<br/>漏做的設定] --> Q
+    end
+
+    classDef manual fill:#d9d9d9,stroke:#000,color:#000
+    classDef term fill:#fff,stroke:#000,color:#000
+    class A1,B1,B2,C1,C2,C3,C4,D1,D2,D3,E1,E2,F1,RW manual
+    class S,Z,Q term
+    classDef grp fill:#fff,stroke:#fff
+    class FIN grp
